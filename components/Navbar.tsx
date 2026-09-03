@@ -1,0 +1,295 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ChevronDown, ShoppingCart, Search, Menu, X } from "lucide-react";
+
+interface NavItem {
+  label: string;
+  href: string;
+  active?: boolean;
+  hasDropdown?: boolean;
+  dropdownItems?: { label: string; href: string }[];
+}
+
+const navItems: NavItem[] = [
+  { label: "Home", href: "/", active: true },
+  {
+    label: "About",
+    href: "/about",
+    hasDropdown: true,
+    dropdownItems: [
+      { label: "Our Story", href: "/about/story" },
+      { label: "Mission & Vision", href: "/about/mission" },
+      { label: "Team", href: "/about/team" },
+    ],
+  },
+  { label: "Free Gift", href: "/free-gift" },
+  {
+    label: "Shop",
+    href: "/shop",
+    hasDropdown: true,
+    dropdownItems: [
+      { label: "All Products", href: "/shop" },
+      { label: "New Arrivals", href: "/shop/new" },
+      { label: "Bestsellers", href: "/shop/bestsellers" },
+      { label: "Special Editions", href: "/shop/special" },
+    ],
+  },
+  { label: "Events", href: "/events" },
+  { label: "Resources", href: "/resources" },
+  { label: "Blog", href: "/blog" },
+  { label: "CONTACT", href: "/contact" },
+];
+
+export default function Navbar() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Close mobile menu on resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const toggleDropdown = (label: string) => {
+    setOpenDropdown((prev) => (prev === label ? null : label));
+  };
+
+  return (
+    <header className="relative w-full z-50 bg-transparent">
+      <nav className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 h-20 md:h-24 flex items-center justify-between">
+        {/* Left: Brand Logo */}
+        <div className="flex-shrink-0 flex items-center">
+          <Link
+            href="/"
+            className="group inline-flex items-center transition-transform hover:scale-[1.02] focus:outline-none"
+            aria-label="Galexis Home"
+          >
+            <Image
+              src="/images/mainLogo.png"
+              alt="Galexis"
+              width={160}
+              height={48}
+              priority
+              className="h-9 sm:h-11 md:h-12 w-auto object-contain drop-shadow-[0_2px_12px_rgba(168,85,247,0.4)]"
+            />
+          </Link>
+        </div>
+
+        {/* Center: Desktop Navigation Links */}
+        <div className="hidden lg:flex items-center space-x-7 xl:space-x-9">
+          {navItems.map((item) => {
+            const hasSubmenu = item.hasDropdown && item.dropdownItems?.length;
+            const isDropdownActive = openDropdown === item.label;
+
+            return (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => hasSubmenu && setOpenDropdown(item.label)}
+                onMouseLeave={() => hasSubmenu && setOpenDropdown(null)}
+              >
+                {hasSubmenu ? (
+                  <button
+                    type="button"
+                    onClick={() => toggleDropdown(item.label)}
+                    aria-expanded={isDropdownActive}
+                    className="inline-flex items-center gap-1.5 text-[15px] font-normal tracking-wide text-white/90 hover:text-white transition-colors py-2 focus:outline-none cursor-pointer"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 text-white/80 transition-transform duration-200 ${
+                        isDropdownActive ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className={`inline-block text-[15px] font-normal tracking-wide transition-colors py-2 relative ${
+                      item.label === "CONTACT"
+                        ? "tracking-wider text-[14.5px] font-medium text-white"
+                        : "text-white/90 hover:text-white"
+                    } ${
+                      item.active
+                        ? "text-purple-200 after:content-[''] after:absolute after:bottom-1 after:left-0 after:right-0 after:h-[1.5px] after:bg-purple-300"
+                        : ""
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                )}
+
+                {/* Dropdown Menu */}
+                {hasSubmenu && isDropdownActive && item.dropdownItems && (
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                    <div className="min-w-[190px] rounded-xl bg-[#1c0d2e]/95 backdrop-blur-md border border-purple-500/30 p-2 shadow-2xl shadow-purple-950/50">
+                      {item.dropdownItems.map((subItem) => (
+                        <Link
+                          key={subItem.label}
+                          href={subItem.href}
+                          className="block px-4 py-2.5 rounded-lg text-sm text-purple-100 hover:text-white hover:bg-purple-600/30 transition-colors"
+                        >
+                          {subItem.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Right: Action Icons (Cart, YouTube Circle, Search Circle) */}
+        <div className="flex items-center space-x-3 sm:space-x-4">
+          {/* Cart Icon */}
+          <Link
+            href="/cart"
+            className="p-1.5 text-white/90 hover:text-white hover:scale-105 transition-all focus:outline-none"
+            aria-label="Shopping Cart"
+          >
+            <ShoppingCart className="w-[22px] h-[22px] stroke-[1.6]" />
+          </Link>
+
+          {/* YouTube Icon (Circle Outline with YouTube Play button) */}
+          <Link
+            href="https://youtube.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/70 hover:border-white flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 transition-all focus:outline-none"
+            aria-label="YouTube Channel"
+          >
+            <svg
+              className="w-4 h-4 fill-current"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+            </svg>
+          </Link>
+
+          {/* Search Trigger (Circle Outline with Search Icon) */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(!searchOpen)}
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/70 hover:border-white flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 transition-all focus:outline-none cursor-pointer"
+              aria-label="Search"
+            >
+              <Search className="w-4 h-4 stroke-[2]" />
+            </button>
+
+            {/* Quick Search Popover */}
+            {searchOpen && (
+              <div className="absolute right-0 top-11 w-72 sm:w-80 rounded-xl bg-[#1c0d2e]/95 backdrop-blur-md border border-purple-500/30 p-2.5 shadow-2xl z-50 animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="flex items-center gap-2 px-2.5 py-1.5 bg-purple-950/60 rounded-lg border border-purple-400/20">
+                  <Search className="w-4 h-4 text-purple-300" />
+                  <input
+                    type="text"
+                    placeholder="Search Galexis..."
+                    autoFocus
+                    className="w-full bg-transparent text-sm text-white placeholder-purple-300/60 focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setSearchOpen(false)}
+                    className="text-purple-300 hover:text-white cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Mobile Hamburger Toggle */}
+          <div className="lg:hidden flex items-center">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 text-white/90 hover:text-white rounded-lg focus:outline-none cursor-pointer"
+              aria-label="Toggle Navigation Menu"
+            >
+              {mobileMenuOpen ? (
+                <X className="w-6 h-6" />
+              ) : (
+                <Menu className="w-6 h-6" />
+              )}
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      {/* Mobile Drawer Navigation */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-x-0 top-20 bottom-0 bg-[#120624]/95 backdrop-blur-xl border-t border-purple-500/20 z-40 p-6 overflow-y-auto animate-in slide-in-from-top duration-200">
+          <div className="flex flex-col space-y-4">
+            {navItems.map((item) => {
+              const hasSubmenu = item.hasDropdown && item.dropdownItems?.length;
+              const isDropdownActive = openDropdown === item.label;
+
+              return (
+                <div
+                  key={item.label}
+                  className="border-b border-purple-900/40 pb-3"
+                >
+                  {hasSubmenu ? (
+                    <div>
+                      <button
+                        type="button"
+                        onClick={() => toggleDropdown(item.label)}
+                        className="flex items-center justify-between w-full text-left text-lg font-medium text-white py-1"
+                      >
+                        <span>{item.label}</span>
+                        <ChevronDown
+                          className={`w-5 h-5 text-purple-300 transition-transform ${
+                            isDropdownActive ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
+                      {isDropdownActive && item.dropdownItems && (
+                        <div className="mt-2 pl-4 flex flex-col space-y-2 border-l-2 border-purple-500/30">
+                          {item.dropdownItems.map((subItem) => (
+                            <Link
+                              key={subItem.label}
+                              href={subItem.href}
+                              onClick={() => setMobileMenuOpen(false)}
+                              className="text-sm text-purple-200 hover:text-white py-1.5"
+                            >
+                              {subItem.label}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`block text-lg font-medium py-1 ${
+                        item.active
+                          ? "text-purple-300 font-semibold"
+                          : "text-white/90 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
