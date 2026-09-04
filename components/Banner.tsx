@@ -119,10 +119,10 @@ const starPositions = [
 
 export default function Banner() {
   return (
-    <section className="relative w-full flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-6 pb-20 md:pb-28">
+    <section className="relative w-full flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 lg:px-8 pt-0 sm:pt-1 pb-10 sm:pb-14">
       <div className="max-w-4xl mx-auto flex flex-col items-center">
         {/* Top Header: WELCOME TO with decorative lines */}
-        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-4 sm:mb-6 text-purple-200/90">
+        <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-3 text-purple-200/90">
           <div className="h-[1px] w-12 sm:w-20 bg-gradient-to-r from-transparent to-purple-300/80 relative flex items-center justify-end">
             <span className="w-1.5 h-1.5 rounded-full bg-purple-300/90 inline-block"></span>
           </div>
@@ -170,56 +170,35 @@ export default function Banner() {
           </div>
         </div>
 
-        {/* Subtitle description */}
-        <p className="mt-6 sm:mt-8 max-w-2xl text-[15px] sm:text-base md:text-[17px] leading-relaxed text-purple-100/95 font-normal tracking-wide">
-          Your time has come. Embrace your Soul Purpose, craft your Magical Life, and
-          elegantly navigate through the Chaos years to thrive and shine.
-        </p>
-
-        {/* Highlight Quote Box with Four Corner Star Accents & #DCA7FF99 Border */}
-        <div className="mt-8 sm:mt-10 relative max-w-2xl w-full">
-          {/* The Border Box */}
+        {/* Advanced Glassmorphic Animated Quote Card */}
+        <div className="mt-8 sm:mt-10 relative max-w-2xl w-full group">
+          {/* Ambient Glow Aura behind the glass card */}
           <div
-            className="relative rounded-xl sm:rounded-2xl px-6 py-6 sm:px-10 sm:py-7 border bg-[#1a0833]/30 backdrop-blur-[2px]"
+            className="absolute -inset-1 rounded-2xl sm:rounded-3xl opacity-60 blur-xl transition duration-500 group-hover:opacity-100 animate-border-glow -z-10"
             style={{
-              borderColor: "rgba(220, 167, 255, 0.6)",
-              boxShadow: "0 0 20px rgba(220, 167, 255, 0.15)",
+              background:
+                "linear-gradient(135deg, rgba(220, 167, 255, 0.35) 0%, rgba(168, 85, 247, 0.2) 50%, rgba(236, 72, 153, 0.25) 100%)",
+            }}
+          />
+
+          {/* Glass Card Container */}
+          <div
+            className="relative overflow-hidden rounded-xl sm:rounded-2xl px-6 py-6 sm:px-10 sm:py-7 border transition-all duration-300 backdrop-blur-md sm:backdrop-blur-xl bg-[#140624]/45 hover:bg-[#18082c]/55 hover:scale-[1.01]"
+            style={{
+              borderColor: "rgba(220, 167, 255, 0.5)",
+              boxShadow:
+                "0 8px 32px 0 rgba(147, 51, 234, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 1px 0 rgba(220, 167, 255, 0.15)",
             }}
           >
-            {/* Top-Left Star Accent */}
-            <span
-              className="absolute -top-1.5 -left-1.5 text-xs text-[#dca7ff] select-none pointer-events-none drop-shadow-[0_0_6px_#dca7ff]"
-              aria-hidden="true"
-            >
-              ✦
-            </span>
-
-            {/* Top-Right Star Accent */}
-            <span
-              className="absolute -top-1.5 -right-1.5 text-xs text-[#dca7ff] select-none pointer-events-none drop-shadow-[0_0_6px_#dca7ff]"
-              aria-hidden="true"
-            >
-              ✦
-            </span>
-
-            {/* Bottom-Left Star Accent */}
-            <span
-              className="absolute -bottom-1.5 -left-1.5 text-xs text-[#dca7ff] select-none pointer-events-none drop-shadow-[0_0_6px_#dca7ff]"
-              aria-hidden="true"
-            >
-              ✦
-            </span>
-
-            {/* Bottom-Right Star Accent */}
-            <span
-              className="absolute -bottom-1.5 -right-1.5 text-xs text-[#dca7ff] select-none pointer-events-none drop-shadow-[0_0_6px_#dca7ff]"
-              aria-hidden="true"
-            >
-              ✦
-            </span>
+            {/* Animated Sweeping Glass Light Shimmer */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              <div
+                className="w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent animate-glass-shimmer pointer-events-none"
+              />
+            </div>
 
             {/* Quote Text */}
-            <p className="text-[15px] sm:text-base md:text-[16.5px] leading-relaxed text-white font-normal tracking-wide">
+            <p className="relative z-10 text-[15px] sm:text-base md:text-[16.5px] leading-relaxed text-white/95 font-normal tracking-wide drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
               Your time has come. Embrace your Soul Purpose, craft your Magical
               Life, and elegantly navigate through the Chaos years to thrive and
               shine.
