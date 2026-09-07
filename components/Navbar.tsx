@@ -36,10 +36,18 @@ const navItems: NavItem[] = [
     href: "/shop",
     hasDropdown: true,
     dropdownItems: [
-      { label: "All Products", href: "/shop" },
-      { label: "New Arrivals", href: "/shop/new" },
-      { label: "Bestsellers", href: "/shop/bestsellers" },
-      { label: "Special Editions", href: "/shop/special" },
+      {
+        label: "Living Your Magical Life Videos",
+        href: "/shop/living-your-magical-life-videos",
+      },
+      {
+        label: "Magical Money Manifestation",
+        href: "/shop/magical-money-manifestation",
+      },
+      {
+        label: "Workshops",
+        href: "/workshops",
+      },
     ],
   },
   { label: "Events", href: "/events" },
@@ -48,95 +56,7 @@ const navItems: NavItem[] = [
   { label: "CONTACT", href: "/contact" },
 ];
 
-interface StarProps {
-  top: string;
-  left: string;
-  size?: number;
-  duration?: string;
-  delay?: string;
-}
 
-function NavShiningStar({
-  top,
-  left,
-  size = 12,
-  duration = "3s",
-  delay = "0s",
-}: StarProps) {
-  return (
-    <div
-      className="absolute pointer-events-none z-10 flex items-center justify-center -translate-x-1/2 -translate-y-1/2"
-      style={{
-        top,
-        left,
-        ["--shine-duration" as string]: duration,
-        ["--shine-delay" as string]: delay,
-      }}
-    >
-      {/* Flare Rays */}
-      <div
-        className="absolute animate-star-flare pointer-events-none"
-        style={{
-          width: `${size * 2.2}px`,
-          height: `${size * 2.2}px`,
-        }}
-      >
-        <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full text-white/90 drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]"
-          fill="currentColor"
-        >
-          <ellipse cx="50" cy="50" rx="48" ry="2.5" fill="url(#navFlareH)" />
-          <ellipse cx="50" cy="50" rx="2.5" ry="48" fill="url(#navFlareV)" />
-          <defs>
-            <radialGradient id="navFlareH" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="40%" stopColor="#e9d5ff" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#c084fc" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="navFlareV" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="40%" stopColor="#e9d5ff" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#c084fc" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
-
-      {/* 4-point Diamond Star */}
-      <div
-        className="animate-star-shine relative flex items-center justify-center pointer-events-none"
-        style={{
-          width: `${size}px`,
-          height: `${size}px`,
-        }}
-      >
-        <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full text-white drop-shadow-[0_0_8px_rgba(255,255,255,1)] drop-shadow-[0_0_14px_rgba(220,167,255,0.9)]"
-          fill="currentColor"
-        >
-          <path d="M50 0 C50 32, 68 50, 100 50 C68 50, 50 68, 50 100 C50 68, 32 50, 0 50 C32 50, 50 32, 50 0 Z" />
-          <circle cx="50" cy="50" r="14" fill="#ffffff" />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
-const navStarPositions = [
-  { top: "24%", left: "10.5%", size: 13, duration: "2.8s", delay: "0s" },
-  { top: "58%", left: "13.5%", size: 9, duration: "3.4s", delay: "1.2s" },
-  { top: "44%", left: "24.5%", size: 10, duration: "3.1s", delay: "1.7s" },
-  { top: "18%", left: "36.8%", size: 14, duration: "2.5s", delay: "0.2s" },
-  { top: "60%", left: "39%", size: 9, duration: "3.6s", delay: "1.9s" },
-  { top: "48%", left: "50%", size: 10, duration: "3.2s", delay: "1.4s" },
-  { top: "25%", left: "60.5%", size: 12, duration: "3.0s", delay: "0.4s" },
-  { top: "54%", left: "65.5%", size: 11, duration: "2.8s", delay: "1.8s" },
-  { top: "16%", left: "77.8%", size: 15, duration: "2.2s", delay: "0.1s" },
-  { top: "62%", left: "78.8%", size: 9, duration: "3.3s", delay: "1.5s" },
-  { top: "42%", left: "88.2%", size: 12, duration: "2.9s", delay: "0.8s" },
-];
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -181,7 +101,7 @@ export default function Navbar() {
   return (
     <header className="relative w-full z-50 bg-transparent">
       <nav className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
-        {/* Left: Brand Logo with Shining Stars */}
+        {/* Left: Brand Logo */}
         <div className="flex-shrink-0 flex items-center">
           <Link
             href="/"
@@ -197,18 +117,6 @@ export default function Navbar() {
                 priority
                 className="w-full h-auto object-contain drop-shadow-[0_2px_12px_rgba(168,85,247,0.4)]"
               />
-
-              {/* Shining Stars overlay on logo */}
-              {navStarPositions.map((pos, idx) => (
-                <NavShiningStar
-                  key={idx}
-                  top={pos.top}
-                  left={pos.left}
-                  size={pos.size}
-                  duration={pos.duration}
-                  delay={pos.delay}
-                />
-              ))}
             </div>
           </Link>
         </div>

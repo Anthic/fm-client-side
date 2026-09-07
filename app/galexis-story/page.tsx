@@ -173,10 +173,10 @@ function StoryContent() {
         {/* Global Navbar */}
         <Navbar />
 
-        {/* Header Title: THE STORY OF GALEXIS */}
+        {/* Header Title: The Story of Galexis in Cooper Black */}
         <div className="w-full py-12 sm:py-16 md:py-20 px-4 flex items-center justify-center text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.04em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] uppercase select-none">
-            THE STORY OF GALEXIS
+          <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] font-cooper select-none">
+            The Story of Galexis
           </h1>
         </div>
       </div>

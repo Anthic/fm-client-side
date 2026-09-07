@@ -1,26 +1,28 @@
 "use client";
 
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import CustomButton from "./CustomButton";
 
 export default function CommunitySection() {
+  const router = useRouter();
   const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
   const [isFlying, setIsFlying] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email || !email.includes("@")) return;
 
-    // Trigger right-side flight animation inside button
+    // Trigger flight animation inside button
     setIsFlying(true);
 
     setTimeout(() => {
       setIsFlying(false);
-      setSubmitted(true);
-      setEmail("");
-    }, 650);
+      const targetUrl = email && email.includes("@")
+        ? `/free-gift?email=${encodeURIComponent(email.trim())}`
+        : "/free-gift";
+      router.push(targetUrl);
+    }, 450);
   };
 
   return (
@@ -103,7 +105,6 @@ export default function CommunitySection() {
           <div className="relative flex-1">
             <input
               type="email"
-              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email address"
@@ -115,17 +116,10 @@ export default function CommunitySection() {
           <CustomButton
             type="submit"
             flying={isFlying}
-            text={submitted ? "Thank you!" : "Sign up Here"}
+            text="Sign up Here"
             className="shrink-0"
           />
         </form>
-
-        {/* Success message confirmation */}
-        {submitted && (
-          <p className="mt-3 text-xs sm:text-sm font-medium text-[#7a1bbd] animate-in fade-in duration-300">
-            ✨ Welcome to our community! Please check your inbox for your free gifts.
-          </p>
-        )}
       </div>
     </section>
   );

@@ -1,16 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap');
 @import "tailwindcss";
 
 :root {
   --background: #0d0418;
   --foreground: #ffffff;
   --font-dm-sans: 'DM Sans', sans-serif;
+  --font-cooper: 'Cooper Black', 'Cooper', 'Fraunces', serif;
+}
+
+@font-face {
+  font-family: 'Cooper Black';
+  src: local('Cooper Black'), local('CooperBlack'), local('Cooper Std Black'), local('Cooper');
+  font-display: swap;
+}
+
+.font-cooper {
+  font-family: var(--font-cooper);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-dm-sans);
+  --font-cooper: var(--font-cooper);
 }
 
 body {

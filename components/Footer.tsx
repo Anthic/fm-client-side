@@ -6,97 +6,7 @@ import Link from "next/link";
 import { MapPin, Mail } from "lucide-react";
 import CustomButton from "./CustomButton";
 
-// Sparkle Star Component for Footer Logo
-interface FooterStarProps {
-  top: string;
-  left: string;
-  size?: number;
-  duration?: string;
-  delay?: string;
-}
 
-function FooterShiningStar({
-  top,
-  left,
-  size = 12,
-  duration = "3s",
-  delay = "0s",
-}: FooterStarProps) {
-  return (
-    <div
-      className="absolute pointer-events-none z-10 flex items-center justify-center -translate-x-1/2 -translate-y-1/2"
-      style={{
-        top,
-        left,
-        ["--shine-duration" as string]: duration,
-        ["--shine-delay" as string]: delay,
-      }}
-    >
-      {/* Flare Rays */}
-      <div
-        className="absolute animate-star-flare pointer-events-none"
-        style={{
-          width: `${size * 2.2}px`,
-          height: `${size * 2.2}px`,
-        }}
-      >
-        <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full text-white/90 drop-shadow-[0_0_6px_rgba(255,255,255,0.9)]"
-          fill="currentColor"
-        >
-          <ellipse cx="50" cy="50" rx="48" ry="2.5" fill="url(#footerFlareH)" />
-          <ellipse cx="50" cy="50" rx="2.5" ry="48" fill="url(#footerFlareV)" />
-          <defs>
-            <radialGradient id="footerFlareH" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="40%" stopColor="#e9d5ff" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#c084fc" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="footerFlareV" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="40%" stopColor="#e9d5ff" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="#c084fc" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-        </svg>
-      </div>
-
-      {/* 4-point Star Core */}
-      <div
-        className="animate-star-shine relative flex items-center justify-center pointer-events-none"
-        style={{
-          width: `${size}px`,
-          height: `${size}px`,
-        }}
-      >
-        <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full text-white drop-shadow-[0_0_8px_rgba(255,255,255,1)] drop-shadow-[0_0_14px_rgba(220,167,255,0.9)]"
-          fill="currentColor"
-        >
-          <path d="M50 0 C50 32, 68 50, 100 50 C68 50, 50 68, 50 100 C50 68, 32 50, 0 50 C32 50, 50 32, 50 0 Z" />
-          <circle cx="50" cy="50" r="14" fill="#ffffff" />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
-// Sparkle positions for the footer logo
-const footerStarPositions = [
-  { top: "24%", left: "10.5%", size: 14, duration: "2.8s", delay: "0s" },
-  { top: "58%", left: "13.5%", size: 10, duration: "3.4s", delay: "1.2s" },
-  { top: "44%", left: "24.5%", size: 11, duration: "3.1s", delay: "1.7s" },
-  { top: "18%", left: "36.8%", size: 15, duration: "2.5s", delay: "0.2s" },
-  { top: "60%", left: "39%", size: 10, duration: "3.6s", delay: "1.9s" },
-  { top: "48%", left: "50%", size: 11, duration: "3.2s", delay: "1.4s" },
-  { top: "25%", left: "60.5%", size: 13, duration: "3.0s", delay: "0.4s" },
-  { top: "54%", left: "65.5%", size: 12, duration: "2.8s", delay: "1.8s" },
-  { top: "16%", left: "77.8%", size: 16, duration: "2.2s", delay: "0.1s" },
-  { top: "62%", left: "78.8%", size: 10, duration: "3.3s", delay: "1.5s" },
-  { top: "42%", left: "88.2%", size: 13, duration: "2.9s", delay: "0.8s" },
-];
 
 export default function Footer() {
   return (
@@ -158,9 +68,9 @@ export default function Footer() {
       {/* Main Footer Content Grid */}
       <div className="max-w-[1320px] mx-auto px-6 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-12 sm:pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-8 xl:gap-12 items-start">
-          {/* Column 1: Brand Logo with Shining Stars & Description */}
+          {/* Column 1: Brand Logo & Description */}
           <div className="lg:col-span-4 flex flex-col items-start">
-            {/* Logo Container with Sparkles */}
+            {/* Logo Container */}
             <div className="relative inline-block w-[160px] sm:w-[175px] mb-4 group">
               <Link href="/" aria-label="Galexis Home" className="block">
                 <Image
@@ -171,18 +81,6 @@ export default function Footer() {
                   className="w-full h-auto object-contain drop-shadow-[0_0_18px_rgba(220,167,255,0.65)]"
                 />
               </Link>
-
-              {/* Shining Stars positioned on top of the logo */}
-              {footerStarPositions.map((pos, idx) => (
-                <FooterShiningStar
-                  key={idx}
-                  top={pos.top}
-                  left={pos.left}
-                  size={pos.size}
-                  duration={pos.duration}
-                  delay={pos.delay}
-                />
-              ))}
             </div>
 
             {/* Brand Description */}
@@ -193,94 +91,85 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="lg:col-span-2 sm:pl-2">
+          {/* Column 2: Quick Links (2-column layout) */}
+          <div className="lg:col-span-5 sm:pl-2">
             <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#DCA7FF] tracking-wide mb-4 sm:mb-5">
               Quick Links
             </h3>
-            <ul className="flex flex-col space-y-2.5 sm:space-y-3">
-              <li>
-                <Link
-                  href="/"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/free-gift"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  Free Gift
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/shop"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  Shop
-                </Link>
-              </li>
-            </ul>
+            <div className="grid grid-cols-2 gap-x-6 sm:gap-x-8">
+              <ul className="flex flex-col space-y-2.5 sm:space-y-3">
+                <li>
+                  <Link
+                    href="/"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    Home
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/about"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    About
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/free-gift"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    Free Gift
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/shop"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    Shop
+                  </Link>
+                </li>
+              </ul>
+              <ul className="flex flex-col space-y-2.5 sm:space-y-3">
+                <li>
+                  <Link
+                    href="/blog"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    Galexis Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/resources"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    Resources
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/events"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    Events
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy"
+                    className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          {/* Column 3: Resources */}
-          <div className="lg:col-span-3">
-            <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#DCA7FF] tracking-wide mb-4 sm:mb-5">
-              Resources
-            </h3>
-            <ul className="flex flex-col space-y-2.5 sm:space-y-3">
-              <li>
-                <Link
-                  href="/blog"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  Galexis Blog
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/resources"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  Resources
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/events"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  Events
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy-policy"
-                  className="text-[13.5px] sm:text-[14px] text-white/80 hover:text-white transition-colors duration-200"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 4: Contact Us */}
+          {/* Column 3: Contact Info & Action */}
           <div className="lg:col-span-3 flex flex-col items-start">
-            <h3 className="text-[15px] sm:text-[16px] font-semibold text-[#DCA7FF] tracking-wide mb-4 sm:mb-5">
-              Contact Us
-            </h3>
-
             <div className="flex flex-col space-y-3.5 sm:space-y-4 mb-5">
               {/* Address */}
               <div className="flex items-start gap-2.5 sm:gap-3 text-[13.5px] sm:text-[14px] text-white/85 leading-snug">

@@ -3,6 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FreeGiftForm from "@/components/FreeGiftForm";
 
 export const metadata: Metadata = {
   title: "Free Gift | Galexis Spirit",
@@ -25,25 +26,22 @@ export default function FreeGiftPage() {
             sizes="100vw"
             className="object-cover object-center"
           />
-          {/* Subtle cosmic dark tint to match screenshot */}
+          {/* Subtle cosmic dark tint matching home page */}
           <div className="absolute inset-0 bg-[#0d0418]/50 bg-gradient-to-b from-black/30 via-transparent to-[#0a0214]/75" />
         </div>
 
         {/* Global Navbar */}
         <Navbar />
 
-        {/* Header Title: FREE GIFT */}
+        {/* Header Title: Free Gift in Cooper Black, Uppercase and lowercase */}
         <div className="w-full py-12 sm:py-16 md:py-20 px-4 flex items-center justify-center text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.04em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] uppercase select-none">
-            FREE GIFT
+          <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] font-cooper select-none">
+            Free Gift
           </h1>
         </div>
-
-        {/* Vibrant Divider Line between Hero and Content */}
-        <div className="w-full h-[3px] bg-[#0088FF]" />
       </div>
 
-      {/* Main Content Area (Clean White Background matching screenshot) */}
+      {/* Main Content Area */}
       <main className="flex-1 w-full bg-white text-[#1a1a1a] py-16 sm:py-20 md:py-24 px-6 sm:px-8 lg:px-12 flex items-center justify-center">
         <div className="max-w-[960px] mx-auto flex flex-col items-center text-center">
           {/* Paragraph 1: GINIEL mail list consent */}
@@ -61,6 +59,9 @@ export default function FreeGiftPage() {
             Seminar &ldquo;The Luminous Human, Your New Blueprint&rdquo; and the
             transcript of the Galexis talk &ldquo;Your Destiny Starts Now.&rdquo;
           </p>
+
+          {/* Free Gift Signup Form with First Name, Last Name, and Email */}
+          <FreeGiftForm />
         </div>
       </main>
 
