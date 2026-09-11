@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Ginger – The Channel | Galexis Spirit",
+  title: "About the Channel | Galexis Spirit",
   description:
     "Ginger Chalford Metraux, Ph.D. is Galexis' channel. Learn about her 50-year journey as a mystic, astrologer, and spiritual teacher.",
 };
@@ -33,10 +33,10 @@ export default function GingerTheChannelPage() {
         {/* Global Navbar */}
         <Navbar />
 
-        {/* Header Title: Ginger – The Channel in Cooper Black */}
+        {/* Header Title: About the Channel in Cooper Black */}
         <div className="w-full py-12 sm:py-16 md:py-20 px-4 flex items-center justify-center text-center">
           <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] font-cooper select-none">
-            Ginger – The Channel
+            About the Channel
           </h1>
         </div>
       </div>
@@ -109,23 +109,25 @@ export default function GingerTheChannelPage() {
               channeling directly upon taking the Channeling course offered by
               renowned medium Alexander Murray of New York. As a professional
               counselor, she has received and given psychic healings of various
-              kinds, including shamanic style, Quantum Touch, Reiki, and more.
-              Her interests include writing, researching, and spending time in
-              nature.
+              kinds, including shamanic style, Quantum Touch, Reiki, Past-Life
+              Regression, and more. Her interests include writing, researching,
+              and spending time in nature communing with trees and native plants.
             </p>
 
             <p>
               In 1984, Ginger received her doctorate from Walden University (now
               Excelsior College in Albany, NY). Her doctoral case study was how
               emotional changes affected visual acuity. After that, she began a
-              series of classes called Imagix, and began sharing her wisdom in
-              informal but deep-shifting coaching sessions. For several years,
-              Ginger was a prominent national astrologer, speaking as a faculty
-              member at SEAC, AFA, and NCGR conferences. She is the author of
-              two astrological books, The Inner Personalities of the Chart, a
-              study of Transactional Analysis and Astrology, and Pluto, Planet
-              of Magic and Power, a look into the nature of personal
-              transformation as symbolized by (the now non-planet) Pluto.
+              series of classes called Imagix, essentially personal and spiritual
+              development trainings, and began sharing her wisdom in informal but
+              deep-shifting coaching sessions. For several years, Ginger was a
+              prominent national astrologer, speaking as a faculty member at SEAC,
+              AFA, and NCGR conferences. She is the author of two astrological
+              books, <em>The Inner Personalities of the Chart</em>, a study of
+              Transactional Analysis and Astrology, and{" "}
+              <em>Pluto, Planet of Magic and Power</em>, a look into the nature
+              of personal transformation as symbolized by (the now non-planet)
+              Pluto.
             </p>
 
             <p>

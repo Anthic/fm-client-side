@@ -5,7 +5,7 @@ import Image from "next/image";
 
 export default function Banner() {
   return (
-    <section className="relative w-full flex-1 flex flex-col items-center justify-start text-center px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 md:pt-[100px] pb-12 sm:pb-16">
+    <section className="relative w-full flex-1 flex flex-col items-center justify-start text-center px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 md:pt-10 pb-8 sm:pb-10 md:pb-12">
       <div className="max-w-4xl mx-auto flex flex-col items-center">
         {/* Top Header: WELCOME TO with decorative lines */}
         <div className="flex items-center justify-center gap-3 sm:gap-4 mb-2 sm:mb-3 text-purple-200/90">
@@ -21,7 +21,7 @@ export default function Banner() {
         </div>
 
         {/* Galexis Main Logo Heading */}
-        <div className="relative flex items-center justify-center my-2 sm:my-4">
+        <div className="relative flex items-center justify-center my-2 sm:my-3">
           {/* Luminous Glow (#DCA7FF99) behind the logo with pulsing animation */}
           <div
             className="absolute -inset-10 sm:-inset-16 rounded-full pointer-events-none -z-10 blur-2xl sm:blur-3xl opacity-85 animate-aura-pulse"
@@ -45,7 +45,7 @@ export default function Banner() {
         </div>
 
         {/* Advanced Glassmorphic Animated Quote Card */}
-        <div className="mt-16 sm:mt-20 md:mt-[120px] relative max-w-2xl w-full group">
+        <div className="mt-8 sm:mt-10 md:mt-12 relative max-w-2xl w-full group">
           {/* Ambient Glow Aura behind the glass card */}
           <div
             className="absolute -inset-1  opacity-60 blur-xl transition duration-500 group-hover:opacity-100 animate-border-glow -z-10"

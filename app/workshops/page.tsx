@@ -7,6 +7,7 @@ import { Clock, X, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomButton from "@/components/CustomButton";
+import { useCart } from "@/context/CartContext";
 
 interface Workshop {
   id: string;
@@ -82,10 +83,19 @@ const workshops: Workshop[] = [
 ];
 
 export default function WorkshopsPage() {
+  const { addItem } = useCart();
   const [selectedWorkshop, setSelectedWorkshop] = useState<Workshop | null>(null);
   const [cartSuccess, setCartSuccess] = useState<string | null>(null);
 
   const handleBuyNow = (workshop: Workshop) => {
+    addItem({
+      id: `workshop-${workshop.itemNumber}`,
+      title: workshop.title,
+      category: "Workshops",
+      price: 45.0,
+      priceString: workshop.price,
+      image: workshop.image,
+    });
     setCartSuccess(workshop.title);
     setTimeout(() => {
       setCartSuccess(null);
@@ -126,10 +136,10 @@ export default function WorkshopsPage() {
         {/* Global Navbar */}
         <Navbar />
 
-        {/* Header Title: WORKSHOPS in Cooper Black uppercase matching screenshot */}
+        {/* Header Title: Workshops in Cooper Black font (first letter capital, others small) */}
         <div className="w-full py-14 sm:py-18 md:py-24 px-4 flex items-center justify-center text-center">
-          <h1 className="text-4xl sm:text-5xl md:text-[54px] font-bold tracking-[0.03em] text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.65)] font-cooper select-none uppercase">
-            WORKSHOPS
+          <h1 className="text-4xl sm:text-5xl md:text-[54px] font-bold tracking-[0.03em] text-white drop-shadow-[0_3px_16px_rgba(0,0,0,0.65)] font-cooper select-none">
+            Workshops
           </h1>
         </div>
       </div>
@@ -217,13 +227,14 @@ export default function WorkshopsPage() {
                     />
 
                     {/* Details Button */}
-                    <button
-                      type="button"
+                    <CustomButton
+                      text="Details"
+                      variant="outline"
+                      size="sm"
+                      showDefaultIcon={false}
                       onClick={() => setSelectedWorkshop(item)}
-                      className="flex-1 h-[38px] rounded-lg border border-[#9900FF]/60 hover:border-[#9900FF] bg-white text-[#7A00FF] hover:bg-purple-50 text-xs sm:text-sm font-semibold transition-all shadow-sm active:scale-95 flex items-center justify-center"
-                    >
-                      Details
-                    </button>
+                      className="flex-1 !h-[38px] !rounded-lg text-xs sm:text-sm font-semibold !px-3 shadow-sm"
+                    />
                   </div>
                 </div>
               </div>
@@ -284,8 +295,9 @@ export default function WorkshopsPage() {
             {/* Modal Actions */}
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
+                type="button"
                 onClick={() => setSelectedWorkshop(null)}
-                className="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-colors"
+                className="px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               >
                 Close
               </button>
@@ -297,7 +309,7 @@ export default function WorkshopsPage() {
                   handleBuyNow(selectedWorkshop);
                   setSelectedWorkshop(null);
                 }}
-                className="!rounded-lg !px-7 !h-[42px]"
+                className="px-6 py-2.5 rounded-lg text-sm font-medium"
               />
             </div>
           </div>

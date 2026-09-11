@@ -10,8 +10,8 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="relative min-h-screen w-full flex flex-col overflow-x-hidden selection:bg-purple-500 selection:text-white">
-      {/* Hero Section Container (Navbar + Banner) covering the full display */}
-      <div className="relative w-full text-white flex flex-col min-h-screen min-h-[100dvh]">
+      {/* Hero Section Container (Navbar + Banner) with reduced height matching client requirement */}
+      <div className="relative w-full text-white flex flex-col min-h-[650px]">
         {/* Background Image covering Navbar and Banner */}
         <div className="absolute inset-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
           <Image

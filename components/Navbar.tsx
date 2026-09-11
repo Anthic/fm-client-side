@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, ShoppingCart, Search, Menu, X } from "lucide-react";
+import { useCart } from "@/context/CartContext";
 
 interface NavItem {
   label: string;
@@ -22,10 +23,9 @@ const navItems: NavItem[] = [
     hasDropdown: true,
     dropdownItems: [
       { label: "Galexis", href: "/about" },
-      { label: "Galexis' Mission", href: "/galexis-mission" },
-      { label: "Ginger – The Channel", href: "/ginger-the-channel" },
-      { label: "Channeling", href: "/channeling" },
-      { label: "Galexis' Story", href: "/galexis-story" },
+      { label: "About the Channel", href: "/ginger-the-channel" },
+      { label: "A Note from Ginger", href: "/channeling" },
+      { label: "The Story of Galexis", href: "/galexis-story" },
       { label: "Connecting with Galexis", href: "/connecting-with-galexis" },
       { label: "Testimonials", href: "/testimonials" },
     ],
@@ -37,7 +37,7 @@ const navItems: NavItem[] = [
     hasDropdown: true,
     dropdownItems: [
       {
-        label: "Living Your Magical Life Videos",
+        label: "Living your Magical Life",
         href: "/shop/living-your-magical-life-videos",
       },
       {
@@ -45,8 +45,20 @@ const navItems: NavItem[] = [
         href: "/shop/magical-money-manifestation",
       },
       {
+        label: "Ask Galexis",
+        href: "/shop/ask-galexis",
+      },
+      {
         label: "Workshops",
         href: "/workshops",
+      },
+      {
+        label: "Love and Healing Events",
+        href: "/shop/love-and-healing-events",
+      },
+      {
+        label: "Private Sessions",
+        href: "/shop/private-sessions",
       },
     ],
   },
@@ -60,6 +72,7 @@ const navItems: NavItem[] = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const { totalCount } = useCart();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -203,15 +216,20 @@ export default function Navbar() {
           {/* Cart Icon */}
           <Link
             href="/cart"
-            className="p-1.5 text-white/90 hover:text-white hover:scale-105 transition-all focus:outline-none"
+            className="relative p-1.5 text-white/90 hover:text-white hover:scale-105 transition-all focus:outline-none"
             aria-label="Shopping Cart"
           >
             <ShoppingCart className="w-[22px] h-[22px] stroke-[1.6]" />
+            {totalCount > 0 && (
+              <span className="absolute -top-1 -right-1 bg-[#DF738D] text-white text-[10px] font-bold min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center shadow-md animate-in zoom-in-50 duration-200">
+                {totalCount}
+              </span>
+            )}
           </Link>
 
           {/* YouTube Icon (Circle Outline with YouTube Play button) */}
           <Link
-            href="https://youtube.com"
+            href="https://www.youtube.com/user/danielthehealer"
             target="_blank"
             rel="noopener noreferrer"
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/70 hover:border-white flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 transition-all focus:outline-none"
@@ -346,6 +364,26 @@ export default function Navbar() {
                 </div>
               );
             })}
+
+            {/* Mobile YouTube Link */}
+            <div className="pt-2">
+              <a
+                href="https://www.youtube.com/user/danielthehealer"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-purple-200 hover:text-white text-base font-medium py-2 transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                <svg
+                  className="w-5 h-5 fill-current text-white/90"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                </svg>
+                <span>YouTube Channel</span>
+              </a>
+            </div>
           </div>
         </div>
       )}

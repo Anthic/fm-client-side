@@ -7,6 +7,7 @@ import { Clock, DollarSign, X, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomButton from "@/components/CustomButton";
+import { useCart } from "@/context/CartContext";
 
 interface ManifestationProduct {
   id: string;
@@ -78,10 +79,19 @@ const manifestationProducts: ManifestationProduct[] = [
 ];
 
 export default function MagicalMoneyManifestationPage() {
+  const { addItem } = useCart();
   const [selectedProduct, setSelectedProduct] = useState<ManifestationProduct | null>(null);
   const [cartSuccess, setCartSuccess] = useState<string | null>(null);
 
   const handleBuyNow = (product: ManifestationProduct) => {
+    addItem({
+      id: `magical-money-${product.itemNumber}`,
+      title: product.title,
+      category: "Magical Money Manifestation",
+      price: 19.97,
+      priceString: product.price,
+      image: product.image,
+    });
     setCartSuccess(product.title);
     setTimeout(() => {
       setCartSuccess(null);
@@ -203,24 +213,25 @@ export default function MagicalMoneyManifestationPage() {
                     </span>
                   </div>
 
-                  {/* Actions Row: Details & Buy Now */}
-                  <div className="mt-4 flex items-center gap-3">
-                    {/* Details Button */}
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProduct(item)}
-                      className="bg-[#4F00FF] hover:bg-[#4300DB] active:scale-95 text-white text-xs sm:text-sm font-semibold px-6 py-2.5 rounded-full transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                    >
-                      Details
-                    </button>
-
-                    {/* Buy Now Button using project's CustomButton */}
+                  {/* Actions Row: Buy Now & Details */}
+                  <div className="mt-5 flex items-center gap-3.5">
+                    {/* Buy Now Button */}
                     <CustomButton
+                      onClick={() => handleBuyNow(item)}
                       text="Buy Now"
                       size="sm"
                       showDefaultIcon={false}
-                      onClick={() => handleBuyNow(item)}
-                      className="!rounded-full !px-6 !h-[38px] text-xs sm:text-sm font-semibold"
+                      className="px-6 sm:px-7 rounded-lg text-sm sm:text-[14.5px] font-medium"
+                    />
+
+                    {/* Details Button */}
+                    <CustomButton
+                      onClick={() => setSelectedProduct(item)}
+                      text="Details"
+                      variant="outline"
+                      size="sm"
+                      showDefaultIcon={false}
+                      className="px-6 sm:px-7 rounded-lg text-sm sm:text-[14.5px] font-medium"
                     />
                   </div>
                 </div>
@@ -283,8 +294,9 @@ export default function MagicalMoneyManifestationPage() {
             {/* Modal Actions */}
             <div className="flex items-center justify-end gap-3 pt-2">
               <button
+                type="button"
                 onClick={() => setSelectedProduct(null)}
-                className="px-4 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-colors"
+                className="px-5 py-2.5 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               >
                 Close
               </button>
@@ -296,7 +308,7 @@ export default function MagicalMoneyManifestationPage() {
                   handleBuyNow(selectedProduct);
                   setSelectedProduct(null);
                 }}
-                className="!rounded-full !px-7 !h-[42px]"
+                className="px-6 py-2.5 rounded-lg text-sm font-medium"
               />
             </div>
           </div>

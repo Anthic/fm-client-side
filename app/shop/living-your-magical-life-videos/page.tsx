@@ -7,6 +7,7 @@ import { Clock, DollarSign, X, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CustomButton from "@/components/CustomButton";
+import { useCart } from "@/context/CartContext";
 
 interface VideoProduct {
   id: string;
@@ -56,10 +57,19 @@ const videoProducts: VideoProduct[] = [
 ];
 
 export default function LivingYourMagicalLifeVideosPage() {
+  const { addItem } = useCart();
   const [selectedProduct, setSelectedProduct] = useState<VideoProduct | null>(null);
   const [cartSuccess, setCartSuccess] = useState<string | null>(null);
 
   const handleBuyNow = (product: VideoProduct) => {
+    addItem({
+      id: `living-magical-${product.itemNumber}`,
+      title: product.title,
+      category: "Living Your Magical Life",
+      price: 19.97,
+      priceString: product.price,
+      image: product.image,
+    });
     setCartSuccess(product.title);
     setTimeout(() => {
       setCartSuccess(null);
@@ -102,7 +112,7 @@ export default function LivingYourMagicalLifeVideosPage() {
 
         {/* Header Title in Cooper Black font matching client requirement */}
         <div className="w-full py-12 sm:py-16 md:py-20 px-4 flex items-center justify-center text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] font-cooper select-none uppercase sm:normal-case">
+          <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] font-cooper select-none">
             Living Your Magical Life Videos
           </h1>
         </div>
@@ -205,12 +215,14 @@ export default function LivingYourMagicalLifeVideosPage() {
                       className="px-6 sm:px-7 rounded-lg text-sm sm:text-[14.5px] font-medium"
                     />
 
-                    <button
+                    <CustomButton
                       onClick={() => setSelectedProduct(item)}
-                      className="px-6 sm:px-7 py-2.5 rounded-lg border border-[#A855F7] text-[#7E22CE] hover:bg-[#FAF5FF] hover:border-[#9333EA] font-medium text-sm sm:text-[14.5px] active:scale-[0.98] transition-all duration-200"
-                    >
-                      Details
-                    </button>
+                      text="Details"
+                      variant="outline"
+                      size="sm"
+                      showDefaultIcon={false}
+                      className="px-6 sm:px-7 rounded-lg text-sm sm:text-[14.5px] font-medium"
+                    />
                   </div>
                 </div>
               </div>

@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Channeling | Galexis Spirit",
+  title: "A Note from Ginger | Galexis Spirit",
   description:
     "Learn about channeling from Ginger Chalford Metraux, Ph.D. — a personal note on conscious mediumship, higher awareness, and connection with Galexis.",
 };
@@ -32,10 +32,10 @@ export default function ChannelingPage() {
         {/* Global Navbar */}
         <Navbar />
 
-        {/* Header Title: Channeling in Cooper Black */}
+        {/* Header Title: A Note from Ginger in Cooper Black */}
         <div className="w-full py-12 sm:py-16 md:py-20 px-4 flex items-center justify-center text-center">
           <h1 className="text-3xl sm:text-4xl md:text-[44px] lg:text-[48px] font-bold tracking-[0.02em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] font-cooper select-none">
-            Channeling
+            A Note from Ginger
           </h1>
         </div>
       </div>
@@ -43,25 +43,7 @@ export default function ChannelingPage() {
       {/* Main Content Area (Clean White Background matching screenshot) */}
       <main className="flex-1 w-full bg-white text-[#444444] py-12 sm:py-16 md:py-20 px-6 sm:px-8 lg:px-12">
         <div className="max-w-[780px] mx-auto flex flex-col">
-          {/* Section Heading: A note from Ginger */}
-          <h2 className="text-2xl sm:text-[28px] md:text-[32px] font-bold text-[#1f0b35] text-center mb-8 sm:mb-10 tracking-tight">
-            A note from Ginger
-          </h2>
-
-          {/* Intro Paragraph */}
-          <p className="text-[14.5px] sm:text-[15px] md:text-[15.5px] leading-[1.7] text-[#444444] font-normal mb-8 sm:mb-9">
-            A person who enables another being or group to speak to others
-            through them is called a medium or channel. The activity of
-            channeling is one of the strangest things a person can experience,
-            believe me! I didn&apos;t know what to expect when it happened for
-            me. However, channeling is entirely normal and natural for human
-            beings. We all &ldquo;channel&rdquo; higher aspects of ourselves
-            when we have flashes of intuition and insight. Those of us who are
-            psychic or very creative are perhaps more open to the experience, but
-            it is learnable for everyone
-          </p>
-
-          {/* Two-Column Layout (Left: Column Text | Right: Channeling Nature Sanctuary Photo) */}
+          {/* Two-Column Layout (Left: Intro text | Right: Channeling Nature Sanctuary Photo) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-10 items-start mb-8 sm:mb-9">
             {/* Left Column Text */}
             <div className="md:col-span-6 flex flex-col text-[14px] sm:text-[14.5px] md:text-[15px] leading-[1.7] text-[#444444]">
@@ -73,9 +55,8 @@ export default function ChannelingPage() {
                 happened for me. However, channeling is entirely normal and
                 natural for human beings. We all &ldquo;channel&rdquo; higher
                 aspects of ourselves when we have flashes of intuition and
-                insight. Those of us who are psychic or very creative are
-                perhaps more open to the experience, but it is learnable for
-                everyone
+                insight. Those of us who are psychic or very creative are perhaps
+                more open to the experience, but it is learnable for everyone.
               </p>
             </div>
 
@@ -97,26 +78,43 @@ export default function ChannelingPage() {
           {/* Extended Content Paragraphs */}
           <div className="flex flex-col space-y-5 sm:space-y-6 text-[14.5px] sm:text-[15px] md:text-[15.5px] leading-[1.7] text-[#444444]">
             <p>
+              Channeling that I do is conscious. I am aware of the energies
+              moving through me, what Galexis is saying (sometimes I hear the
+              words or see them written just before they come through my mouth!),
+              and I enjoy sitting back and listening to the conversation. A
+              spiritual medium is a person who fully surrenders their
+              consciousness to their guides or spirits. It may not always appear
+              voluntary! In mediumship, the medium is entirely taken over by the
+              entity or energies coming through. Most true mediums are &ldquo;out
+              cold&rdquo; and have no idea what the being or energy is
+              transmitting. However, if the partnership between the channel and
+              the incoming spirit being is voluntary, with a conscious agreement,
+              then a medium who goes all the way out is a full trance channel.
+              Often this agreement is made prior to the lifetime. Good examples
+              are Jach Pursel who channels Lazaris and Edgar Cayce.
+            </p>
+
+            <p>
               The advantage of mediumship is that the medium cannot have any
               personal spin on what comes through or get ego involved. As a
               channel, I have the challenge of keeping my reactions and
               responses to what Galexis is saying out of the way. I have to shut
-              up and relax. This is the hardest part of being a channel –
-              keeping the ego from butting in! Many channels as well as mediums
-              have been fooled by mischievous spirits who appeal to their egos or
-              have a &ldquo;personal&rdquo; agenda, and thus channeling has
-              developed a poor reputation! Hollywood and evangelicals want this
-              to be what all channeling is! Hollywood can make money off of
-              channeling, making fun of it, and the fundamentalists can rant
-              and rail that Hollywood is working for the devil!
+              up and relax. This is the hardest part of being a channel – keeping
+              the ego from butting in! Many channels as well as mediums have been
+              fooled by mischievous spirits who appeal to their egos or have a
+              &ldquo;personal&rdquo; agenda, and thus channeling has developed a
+              poor reputation! Hollywood and evangelicals want this to be what
+              all channeling is! Hollywood can make money off of channeling,
+              making fun of it, and the fundamentalists can rant and rail that
+              Hollywood is working for the devil!
             </p>
 
             <p>
-              But good channeling, that is, of a loving light spirit (or a
-              group as in my case), can open access to the wealth of
-              information in the subconscious and unconscious minds of those
-              listening, allowing a higher resonance of love and light to heal
-              and uplift everyone (and luckily, also the channel!).
+              But good channeling, that is, of a loving light spirit (or a group
+              as in my case), can open access to the wealth of information in the
+              subconscious and unconscious minds of those listening, allowing a
+              higher resonance of love and light to heal and uplift everyone (and
+              luckily, also the channel!).
             </p>
 
             <p>
@@ -124,8 +122,8 @@ export default function ChannelingPage() {
               do their own personal spiritual work and keep their own personal
               vibration high, the entity coming through may not be a truly
               enlightened good one. The advantage of being a conscious channel,
-              is that I get to listen and learn in depth as I hear
-              Galexis&apos; wise messages to people.
+              is that I get to listen and learn in depth as I hear Galexis&apos;
+              wise messages to people.
             </p>
 
             <p>
@@ -135,22 +133,21 @@ export default function ChannelingPage() {
               logical consciousness gets out of the way for a while. In its
               place, expanded awareness/consciousness flows through, expressing
               itself in some form. This expression can be through creating
-              artwork, writing, or speaking. When I channel Galexis, my
-              conscious mind takes a back seat and opens to allow
-              Galexis&apos; greater information to come available. I feel a
-              light descend into my head that vibrates and then words
-              effortlessly come out of my mouth.
+              artwork, writing, or speaking. When I channel Galexis, my conscious
+              mind takes a back seat and opens to allow Galexis&apos; greater
+              information to come available. I feel a light descend into my head
+              that vibrates and then words effortlessly come out of my mouth.
             </p>
 
             <p>
               If the trance state is light, it can be experienced as intuition
-              or hunches, creative inspiration, or magnified awareness.
-              Everyone is psychic and capable of a light trance. Good psychics
-              sometimes don&apos;t even think they go into a trance, but they
-              do. It&apos;s just a shift of awareness into an altered state
-              where they can receive and share useful information from their
-              subconscious minds as well as their entity friends (also known as
-              &ldquo;Unseen Friends&rdquo; or &ldquo;Guides.&rdquo;)
+              or hunches, creative inspiration, or magnified awareness. Everyone
+              is psychic and capable of a light trance. Good psychics sometimes
+              don&apos;t even think they go into a trance, but they do. It&apos;s
+              just a shift of awareness into an altered state where they can
+              receive and share useful information from their subconscious minds
+              as well as their entity friends (also known as &ldquo;Unseen
+              Friends&rdquo; or &ldquo;Guides.&rdquo;)
             </p>
 
             <p>
@@ -160,10 +157,10 @@ export default function ChannelingPage() {
               messages from them and share them with other people by saying,
               &ldquo;my guide says this,&rdquo; then you are what is called a
               &ldquo;mental medium.&rdquo; If your conscious mind takes a back
-              seat and a spirit speaks through your mouth words that you are
-              not thinking, you are a channel. I have an agreement with Galexis
-              to work together with them in conscious partnership. I experience
-              a light to medium trance level.
+              seat and a spirit speaks through your mouth words that you are not
+              thinking, you are a channel. I have an agreement with Galexis to
+              work together with them in conscious partnership. I experience a
+              light to medium trance level.
             </p>
           </div>
         </div>

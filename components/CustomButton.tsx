@@ -69,16 +69,16 @@ export default function CustomButton({
 
   // Base and variant styles
   const baseClasses =
-    "relative group inline-flex items-center justify-center font-medium tracking-wide text-white transition-all duration-300 ease-out cursor-pointer overflow-hidden select-none focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 focus:ring-offset-transparent active:scale-[0.98]";
+    "relative group inline-flex items-center justify-center font-medium tracking-wide transition-all duration-300 ease-out cursor-pointer overflow-hidden select-none focus:outline-none focus:ring-2 focus:ring-purple-400 focus:ring-offset-2 focus:ring-offset-transparent active:scale-[0.98]";
 
   // Variant glow / shadow styles
   const variantClasses = {
     primary:
-      "shadow-[0_4px_18px_rgba(153,0,255,0.42)] hover:shadow-[0_6px_28px_rgba(153,0,255,0.6)] hover:scale-[1.025] active:shadow-[0_2px_12px_rgba(153,0,255,0.4)]",
+      "text-white shadow-[0_4px_18px_rgba(153,0,255,0.42)] hover:shadow-[0_6px_28px_rgba(153,0,255,0.6)] hover:scale-[1.025] active:shadow-[0_2px_12px_rgba(153,0,255,0.4)]",
     secondary:
-      "shadow-lg hover:shadow-purple-500/20",
+      "text-white shadow-lg hover:shadow-purple-500/20",
     outline:
-      "text-purple-200 hover:text-white",
+      "text-[#7E22CE] hover:text-[#6B21A8] border border-[#A855F7] hover:bg-[#FAF5FF] hover:border-[#9333EA] active:scale-[0.98] shadow-sm",
   };
 
   // Gradient background style for primary variant matching Screenshot 2
@@ -140,7 +140,7 @@ export default function CustomButton({
           variant === "secondary"
             ? "bg-white/10 backdrop-blur-md border border-white/20 group-hover:bg-white/20"
             : variant === "outline"
-            ? "bg-transparent border-2 border-purple-400/80 group-hover:bg-purple-600/20"
+            ? "bg-transparent"
             : ""
         }`}
       >
@@ -160,7 +160,13 @@ export default function CustomButton({
       {/* Button Text & Plane Content */}
       <span className="relative z-10 inline-flex items-center gap-2">
         {iconPosition === "left" && renderedIcon}
-        <span className="font-medium text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]">
+        <span
+          className={`font-medium ${
+            variant === "outline"
+              ? "text-inherit"
+              : "text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.25)]"
+          }`}
+        >
           {content}
         </span>
         {iconPosition === "right" && renderedIcon}

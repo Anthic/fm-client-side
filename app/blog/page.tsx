@@ -109,10 +109,10 @@ export default function BlogPage() {
         {/* Global Navbar */}
         <Navbar />
 
-        {/* Header Title: BLOG in Cooper Black font */}
+        {/* Header Title: Blog in Cooper Black font */}
         <div className="w-full py-12 sm:py-16 md:py-20 px-4 flex items-center justify-center text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-[50px] font-bold tracking-[0.03em] text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.65)] font-cooper select-none uppercase">
-            BLOG
+          <h1 className="text-3xl sm:text-4xl md:text-[50px] font-bold tracking-[0.03em] text-white drop-shadow-[0_3px_14px_rgba(0,0,0,0.65)] font-cooper select-none">
+            Blog
           </h1>
         </div>
       </div>
