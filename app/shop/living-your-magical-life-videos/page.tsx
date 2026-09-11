@@ -120,7 +120,7 @@ export default function LivingYourMagicalLifeVideosPage() {
 
       {/* Main Content Area */}
       <main className="flex-1 w-full bg-white text-[#2B2B2B] py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1000px] mx-auto flex flex-col">
+        <div className="max-w-[1020px] mx-auto flex flex-col">
           {/* Description Card */}
           <div className="bg-[#FAF5FF] border border-[#F3E8FF] rounded-xl sm:rounded-2xl p-6 sm:p-8 md:p-10 mb-12 sm:mb-16 shadow-[0_4px_24px_rgba(147,51,234,0.03)] text-center">
             <p className="text-[14px] sm:text-[15px] md:text-[15.5px] leading-[1.75] text-[#4A3E56] font-normal mb-5 text-center">
@@ -155,21 +155,21 @@ export default function LivingYourMagicalLifeVideosPage() {
             {videoProducts.map((item) => (
               <div
                 key={item.id}
-                className="py-8 sm:py-10 first:pt-0 last:pb-0 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8 lg:gap-10 transition-colors"
+                className="py-8 sm:py-10 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10 transition-colors"
               >
                 {/* Left Thumbnail Image */}
-                <div className="relative w-full md:w-[320px] h-[180px] sm:h-[190px] flex-shrink-0 rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.08)] bg-purple-50 group">
+                <div className="relative w-full sm:w-[260px] md:w-[290px] lg:w-[310px] aspect-[16/10] flex-shrink-0 rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.08)] bg-purple-50 group">
                   <Image
                     src={item.image}
                     alt={item.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 320px"
-                    className="object-contain sm:object-cover group-hover:scale-105 transition-transform duration-300"
+                    sizes="(max-width: 640px) 100vw, 310px"
+                    className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
 
                 {/* Right Details Column */}
-                <div className="flex-1 flex flex-col w-full text-left">
+                <div className="flex-1 flex flex-col w-full items-start text-left">
                   <span className="text-xs sm:text-[13px] text-gray-500 font-medium tracking-wide mb-1">
                     Item Number: {item.itemNumber}
                   </span>

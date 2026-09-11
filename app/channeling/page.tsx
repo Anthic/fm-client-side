@@ -41,8 +41,8 @@ export default function ChannelingPage() {
       </div>
 
       {/* Main Content Area (Clean White Background matching screenshot) */}
-      <main className="flex-1 w-full bg-white text-[#444444] py-12 sm:py-16 md:py-20 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[780px] mx-auto flex flex-col">
+      <main className="flex-1 w-full bg-white text-[#444444] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[880px] mx-auto flex flex-col">
           {/* Two-Column Layout (Left: Intro text | Right: Channeling Nature Sanctuary Photo) */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-8 lg:gap-10 items-start mb-8 sm:mb-9">
             {/* Left Column Text */}

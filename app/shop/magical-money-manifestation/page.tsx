@@ -142,7 +142,7 @@ export default function MagicalMoneyManifestationPage() {
 
       {/* Main Content Area */}
       <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[960px] mx-auto flex flex-col">
+        <div className="max-w-[1020px] mx-auto flex flex-col">
           {/* Box 1: Overview Seminar Box (Rose/Pink background with white text matching screenshot) */}
           <div className="bg-[#DF738D] text-white rounded-xl p-6 sm:p-7 md:p-8 shadow-sm">
             <p className="text-[13.5px] sm:text-[14.5px] md:text-[15px] leading-[1.65] font-normal">
@@ -176,21 +176,21 @@ export default function MagicalMoneyManifestationPage() {
             {manifestationProducts.map((item) => (
               <div
                 key={item.id}
-                className="py-8 sm:py-9 first:pt-0 last:pb-0 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8"
+                className="py-8 sm:py-9 first:pt-0 last:pb-0 flex flex-col sm:flex-row items-start gap-6 sm:gap-8"
               >
                 {/* Left Thumbnail Image (Using /images/Living Your Magical Life Videos-3.jpg as requested) */}
-                <div className="relative w-full md:w-[280px] h-[170px] sm:h-[180px] flex-shrink-0 rounded-lg overflow-hidden bg-white group flex items-center justify-center border border-gray-100 shadow-sm">
+                <div className="relative w-full sm:w-[260px] md:w-[280px] aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-white group flex items-center justify-center border border-gray-100 shadow-sm">
                   <Image
                     src={item.image}
                     alt={item.title}
                     fill
-                    sizes="(max-width: 768px) 100vw, 280px"
+                    sizes="(max-width: 640px) 100vw, 280px"
                     className="object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
 
                 {/* Right Product Information */}
-                <div className="flex-1 w-full flex flex-col justify-start">
+                <div className="flex-1 w-full flex flex-col items-start text-left">
                   <p className="text-xs sm:text-[13px] text-gray-500 font-medium">
                     Item Number: {item.itemNumber}
                   </p>

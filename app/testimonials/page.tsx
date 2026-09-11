@@ -110,8 +110,8 @@ export default function TestimonialsPage() {
       </div>
 
       {/* Main Content Area (Clean White Background matching screenshot) */}
-      <main className="flex-1 w-full bg-white text-[#444444] py-12 sm:py-16 md:py-20 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[780px] mx-auto flex flex-col space-y-9 sm:space-y-11">
+      <main className="flex-1 w-full bg-white text-[#444444] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1280px] mx-auto w-full flex flex-col space-y-9 sm:space-y-11">
           {testimonials.map((item, index) => (
             <div
               key={index}

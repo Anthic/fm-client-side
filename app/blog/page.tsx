@@ -118,8 +118,8 @@ export default function BlogPage() {
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[780px] mx-auto flex flex-col space-y-12 sm:space-y-16">
+      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[840px] mx-auto flex flex-col space-y-12 sm:space-y-16">
           {blogPosts.map((post) => (
             <React.Fragment key={post.id}>
               {/* Blog Post Item */}

@@ -39,7 +39,7 @@ export default function GreatPeopleEducationPage() {
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
         <article className="max-w-[880px] mx-auto text-[13.5px] sm:text-[14.5px] leading-[1.75] text-[#2D2D2D] space-y-6">
           <p className="text-base sm:text-[16px] font-semibold text-gray-900 pb-2">
             Here I’ve listed some of the top experts on IBS/SIBO and useful information related to healing and restoring the biome.

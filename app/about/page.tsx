@@ -42,7 +42,7 @@ export default function AboutPage() {
       </div>
 
       {/* Main Content Area (Clean White Background) */}
-      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-12 sm:py-16 md:py-20 px-6 sm:px-8 lg:px-12">
+      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-[880px] mx-auto flex flex-col">
           {/* Intro Paragraph */}
           <p className="text-[15.5px] sm:text-[16.5px] md:text-[17px] leading-[1.78] text-[#2B2B2B] font-normal mb-8 sm:mb-10">

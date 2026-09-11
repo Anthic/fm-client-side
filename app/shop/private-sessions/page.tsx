@@ -34,7 +34,7 @@ export default function PrivateSessionsPage() {
 
       {/* Main Content Area */}
       <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[960px] mx-auto flex flex-col">
+        <div className="max-w-[1020px] mx-auto flex flex-col">
           {/* Prominent Pink Notice Box */}
           <div className="w-full bg-[#DF738D] text-white py-5 sm:py-6 px-6 sm:px-8 rounded-lg shadow-sm mb-10 text-left">
             <p className="text-[14px] sm:text-[15.5px] font-bold leading-relaxed">

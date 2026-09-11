@@ -111,23 +111,23 @@ export default function VariousNutritionalProductsPage() {
       </div>
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[960px] mx-auto flex flex-col divide-y divide-gray-200/90">
+      <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1020px] mx-auto flex flex-col divide-y divide-gray-200/90">
           {nutritionalProducts.map((item) => (
             <section
               key={item.id}
-              className="py-10 sm:py-14 first:pt-0 flex flex-col md:flex-row items-center md:items-start gap-8 sm:gap-10 lg:gap-12"
+              className="py-8 sm:py-12 first:pt-0 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10"
             >
-              {/* Product Image on Left */}
-              <div className="relative w-full md:w-[300px] lg:w-[320px] shrink-0 flex items-center justify-center">
+              {/* Product Image on Left with standard responsive card frame */}
+              <div className="relative w-full sm:w-[260px] md:w-[280px] lg:w-[300px] shrink-0 bg-[#FBFBFC] rounded-lg border border-gray-100 p-4 flex items-center justify-center shadow-sm">
                 <div
-                  className={`relative w-full ${item.imageHeight} max-w-[300px] flex items-center justify-center`}
+                  className="relative w-full h-[180px] sm:h-[200px] flex items-center justify-center"
                 >
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
                     fill
-                    sizes="(max-width: 768px) 100vw, 320px"
+                    sizes="(max-width: 640px) 100vw, 300px"
                     className="object-contain"
                     priority={item.id === "rgardens-vitamin-o"}
                   />
@@ -135,8 +135,8 @@ export default function VariousNutritionalProductsPage() {
               </div>
 
               {/* Product Details on Right */}
-              <div className="flex-1 w-full flex flex-col justify-start">
-                <h2 className="text-xl sm:text-2xl lg:text-[24px] font-bold text-gray-900 leading-snug">
+              <div className="flex-1 w-full flex flex-col items-start text-left">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 leading-snug">
                   {item.title}
                 </h2>
 

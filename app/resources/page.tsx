@@ -166,24 +166,24 @@ export default function ResourcesPage() {
 
       {/* Main Content Area */}
       <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[960px] mx-auto flex flex-col divide-y divide-gray-200/90">
+        <div className="max-w-[1020px] mx-auto flex flex-col divide-y divide-gray-200/90">
           {/* ========================================================================= */}
           {/* Item 1: Lazaris' Green Candle Ritual (r-1.jpg)                            */}
           {/* ========================================================================= */}
-          <section className="py-8 sm:py-12 first:pt-0 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-10 lg:gap-12">
+          <section className="py-8 sm:py-12 first:pt-0 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10">
             {/* Image Thumbnail */}
-            <div className="relative w-full md:w-[320px] lg:w-[340px] h-[200px] sm:h-[220px] shrink-0 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 shadow-sm group">
+            <div className="relative w-full sm:w-[260px] md:w-[290px] lg:w-[310px] aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 shadow-sm group">
               <Image
                 src="/images/r-1.jpg"
                 alt="Lazaris' Green Candle Ritual"
                 fill
-                sizes="(max-width: 768px) 100vw, 340px"
+                sizes="(max-width: 640px) 100vw, 310px"
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Content Details */}
-            <div className="flex-1 w-full flex flex-col justify-start">
+            <div className="flex-1 w-full flex flex-col items-start text-left">
               <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-gray-900 leading-snug">
                 Lazaris&apos; Green Candle Ritual
               </h2>
@@ -206,20 +206,20 @@ export default function ResourcesPage() {
           {/* ========================================================================= */}
           {/* Item 2: Lazaris (r-2.png)                                                 */}
           {/* ========================================================================= */}
-          <section className="py-8 sm:py-12 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-10 lg:gap-12">
+          <section className="py-8 sm:py-12 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10">
             {/* Image Thumbnail */}
-            <div className="relative w-full md:w-[320px] lg:w-[340px] h-[200px] sm:h-[220px] shrink-0 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 shadow-sm group">
+            <div className="relative w-full sm:w-[260px] md:w-[290px] lg:w-[310px] aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 shadow-sm group">
               <Image
                 src="/images/r-2.png"
                 alt="Lazaris Portal Landscape"
                 fill
-                sizes="(max-width: 768px) 100vw, 340px"
+                sizes="(max-width: 640px) 100vw, 310px"
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Content Details */}
-            <div className="flex-1 w-full flex flex-col justify-start">
+            <div className="flex-1 w-full flex flex-col items-start text-left">
               <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-gray-900 leading-snug">
                 Lazaris
               </h2>
@@ -252,20 +252,20 @@ export default function ResourcesPage() {
           {/* ========================================================================= */}
           {/* Item 3: NeuroCranial Restructuring (NCR) (r-3.png)                         */}
           {/* ========================================================================= */}
-          <section className="py-8 sm:py-12 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-10 lg:gap-12">
+          <section className="py-8 sm:py-12 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10">
             {/* Image Thumbnail */}
-            <div className="relative w-full md:w-[320px] lg:w-[340px] h-[210px] sm:h-[230px] shrink-0 rounded-lg overflow-hidden bg-white border border-gray-100 shadow-sm flex items-center justify-center p-2 group">
+            <div className="relative w-full sm:w-[260px] md:w-[290px] lg:w-[310px] aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-white border border-gray-100 shadow-sm flex items-center justify-center p-2 group">
               <Image
                 src="/images/r-3.png"
                 alt="NeuroCranial Restructuring Skull"
                 fill
-                sizes="(max-width: 768px) 100vw, 340px"
+                sizes="(max-width: 640px) 100vw, 310px"
                 className="object-contain group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Content Details */}
-            <div className="flex-1 w-full flex flex-col justify-start">
+            <div className="flex-1 w-full flex flex-col items-start text-left">
               <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-gray-900 leading-snug">
                 NeuroCranial Restructuring (NCR)
               </h2>
@@ -304,20 +304,20 @@ export default function ResourcesPage() {
           {/* ========================================================================= */}
           {/* Item 4: Quantum Touch (r-4.png)                                           */}
           {/* ========================================================================= */}
-          <section className="py-8 sm:py-12 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-10 lg:gap-12">
+          <section className="py-8 sm:py-12 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10">
             {/* Image Thumbnail */}
-            <div className="relative w-full md:w-[320px] lg:w-[340px] h-[190px] sm:h-[210px] shrink-0 rounded-lg overflow-hidden bg-black border border-gray-100 shadow-sm flex items-center justify-center p-3 group">
+            <div className="relative w-full sm:w-[260px] md:w-[290px] lg:w-[310px] aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-black border border-gray-100 shadow-sm flex items-center justify-center p-3 group">
               <Image
                 src="/images/r-4.png"
                 alt="Quantum Touch Energy"
                 fill
-                sizes="(max-width: 768px) 100vw, 340px"
+                sizes="(max-width: 640px) 100vw, 310px"
                 className="object-contain group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Content Details */}
-            <div className="flex-1 w-full flex flex-col justify-start">
+            <div className="flex-1 w-full flex flex-col items-start text-left">
               <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-gray-900 leading-snug">
                 Quantum Touch
               </h2>
@@ -350,20 +350,20 @@ export default function ResourcesPage() {
           {/* ========================================================================= */}
           {/* Item 5: IBS, SIBO and Gut Healing (r-5.png)                               */}
           {/* ========================================================================= */}
-          <section className="py-8 sm:py-12 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-10 lg:gap-12">
+          <section className="py-8 sm:py-12 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10">
             {/* Image Thumbnail */}
-            <div className="relative w-full md:w-[320px] lg:w-[340px] h-[190px] sm:h-[210px] shrink-0 rounded-lg overflow-hidden bg-black border border-gray-100 shadow-sm group">
+            <div className="relative w-full sm:w-[260px] md:w-[290px] lg:w-[310px] aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-black border border-gray-100 shadow-sm group">
               <Image
                 src="/images/r-5.png"
                 alt="Gut Healing Anatomy"
                 fill
-                sizes="(max-width: 768px) 100vw, 340px"
+                sizes="(max-width: 640px) 100vw, 310px"
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Content Details */}
-            <div className="flex-1 w-full flex flex-col justify-start">
+            <div className="flex-1 w-full flex flex-col items-start text-left">
               <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-gray-900 leading-snug">
                 IBS, SIBO and Gut Healing
               </h2>
@@ -406,20 +406,20 @@ export default function ResourcesPage() {
           {/* ========================================================================= */}
           {/* Item 6: Various Nutritional Products (r-6.png)                            */}
           {/* ========================================================================= */}
-          <section className="py-8 sm:py-12 flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-10 lg:gap-12">
+          <section className="py-8 sm:py-12 flex flex-col sm:flex-row items-start gap-6 sm:gap-8 md:gap-10">
             {/* Image Thumbnail */}
-            <div className="relative w-full md:w-[320px] lg:w-[340px] h-[200px] sm:h-[220px] shrink-0 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 shadow-sm group">
+            <div className="relative w-full sm:w-[260px] md:w-[290px] lg:w-[310px] aspect-[16/10] shrink-0 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 shadow-sm group">
               <Image
                 src="/images/r-6.png"
                 alt="Nutritional Products Shelves"
                 fill
-                sizes="(max-width: 768px) 100vw, 340px"
+                sizes="(max-width: 640px) 100vw, 310px"
                 className="object-cover group-hover:scale-105 transition-transform duration-300"
               />
             </div>
 
             {/* Content Details */}
-            <div className="flex-1 w-full flex flex-col justify-start">
+            <div className="flex-1 w-full flex flex-col items-start text-left">
               <h2 className="text-xl sm:text-2xl lg:text-[26px] font-bold text-gray-900 leading-snug">
                 Various Nutritional Products
               </h2>

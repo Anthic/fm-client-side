@@ -79,7 +79,7 @@ export default function CartPage() {
 
       {/* Main Content Area matching Screenshot */}
       <main className="flex-1 w-full bg-white text-[#2B2B2B] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-[1040px] mx-auto flex flex-col">
+        <div className="max-w-[1020px] mx-auto flex flex-col">
           {items.length === 0 ? (
             /* Empty Cart View */
             <div className="py-16 sm:py-20 text-center flex flex-col items-center justify-center">

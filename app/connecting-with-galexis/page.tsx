@@ -42,8 +42,8 @@ export default function ConnectingWithGalexisPage() {
       </div>
 
       {/* Main Content Area (Single continuous page matching screenshot) */}
-      <main className="flex-1 w-full bg-white text-[#444444] py-12 sm:py-16 md:py-20 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[780px] mx-auto flex flex-col">
+      <main className="flex-1 w-full bg-white text-[#444444] py-10 sm:py-14 md:py-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[880px] mx-auto flex flex-col">
           {/* Main Title Heading */}
           <h2 className="text-xl sm:text-2xl md:text-[26px] font-bold text-[#111111] text-center mb-8 sm:mb-10 tracking-tight">
             There are basically two ways to connect with Galexis:
