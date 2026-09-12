@@ -229,7 +229,7 @@ export default function Navbar() {
 
           {/* YouTube Icon (Circle Outline with YouTube Play button) */}
           <Link
-            href="https://www.youtube.com/user/danielthehealer"
+            href="https://www.youtube.com/channel/UCKzGMhKdD82H2XtMg01sgjA"
             target="_blank"
             rel="noopener noreferrer"
             className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-white/70 hover:border-white flex items-center justify-center text-white/90 hover:text-white hover:bg-white/10 transition-all focus:outline-none"
