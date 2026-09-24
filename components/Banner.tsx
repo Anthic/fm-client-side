@@ -22,15 +22,6 @@ export default function Banner() {
 
         {/* Galexis Main Logo Heading */}
         <div className="relative flex items-center justify-center my-2 sm:my-3">
-          {/* Luminous Glow (#DCA7FF99) behind the logo with pulsing animation */}
-          <div
-            className="absolute -inset-10 sm:-inset-16 rounded-full pointer-events-none -z-10 blur-2xl sm:blur-3xl opacity-85 animate-aura-pulse"
-            style={{
-              background:
-                "radial-gradient(ellipse at center, rgba(220, 167, 255, 0.7) 0%, rgba(192, 132, 252, 0.4) 45%, rgba(147, 51, 234, 0) 75%)",
-            }}
-          />
-
           {/* Logo Container */}
           <div className="relative inline-block w-[380px] sm:w-[580px] md:w-[660px]">
             <Image
@@ -39,7 +30,7 @@ export default function Banner() {
               width={660}
               height={240}
               priority
-              className="w-full h-auto object-contain drop-shadow-[0_0_28px_rgba(220,167,255,0.75)]"
+              className="w-full h-auto object-contain"
             />
           </div>
         </div>

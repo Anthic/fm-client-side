@@ -22,8 +22,6 @@ export default function Home() {
             sizes="100vw"
             className="object-cover object-top sm:object-center "
           />
-          {/* Subtle gradient vignette to blend edges cleanly */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-[#0d0418]/60" />
         </div>
 
         {/* Navbar sitting seamlessly on top of the shared background */}
